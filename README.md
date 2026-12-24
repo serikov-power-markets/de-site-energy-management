@@ -288,3 +288,5 @@ python -m venv .venv
 .venv/Scripts/python -m siteems.fleet.report       # v0.3: tables and figures
 .venv/Scripts/python -m pytest -q
 ```
+
+Code: MIT licence. Data keep the licences of their sources.
