@@ -1,4 +1,4 @@
-C:\Users\user\de-site-energy-management\src\siteems\sweep.py:55: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+src\siteems\sweep.py:55: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
   months = [str(p) for p in pd.Series(test.index.tz_convert("Europe/Berlin").to_period("M")).unique()]
           2016-06  2016-07  2016-08  2016-09  2016-10  2016-11  2016-12  2017-01  2017-02  2017-03  2017-04  2017-05
 floor_kw                                                                                                            

@@ -72,7 +72,7 @@ percentile of the net load in the training months.
 **Findings**
 
 - **The demand charge is the money; the forecast error at the peak decides how much of it is kept.** With perfect
-  foresight the battery lowers the annual peak from 200 to 144 kW and saves 7,150 EUR, 80% of it from the demand
+  foresight the battery lowers the annual peak from 200 to 144 kW and saves 7,150 EUR, 79% of it from the demand
   charge. Real forecasts keep 35% to 53% of that.
 - **A better average forecast is not a better peak forecast.** The weather model has the lowest load error, but
   under the annual charge plain MPC with it saves less than with the naive forecast (2,644 against 3,220 EUR).
@@ -149,14 +149,14 @@ total, so staying at the plain MPC has a regret of 802 EUR per budgeted experime
   a month) is above that of the plain MPC (802); all learners pay for exploration that finds little. More experiments
   mean more regret, as every experiment is paid for on the plant.
 - **Safety helps against search, not against the plant.** Grid search runs 13 unsafe experiments a year (budget 2),
-  SafeOpt and GP-UCB 3 to 4. GP-UCB, which has no safe set, is not worse here (see the noise sensitivity). The count is measured, not guaranteed: beta is constant and the
+  SafeOpt 3.3 and GP-UCB 2.5. GP-UCB, which has no safe set, is not worse here (see the noise sensitivity). The count is measured, not guaranteed: beta is constant and the
   noise is not what the Gaussian process assumes.
 - **The space-time kernel did not help.** It is worse than the pooled version in this table (2,004 against 1,675 EUR
   at budget 2); a test on a constructed plant with a drifting narrow optimum (`tests/test_safeopt.py`) shows the
   kernel doing what it should when the optimum moves smoothly, so the real plant simply has no smooth drift.
 - **Sensitivity** (`results/safeopt_tol_sigma.csv`, `safeopt_sensitivity.csv`, `safeopt_noise.csv`): with a tolerated
   loss of 25 EUR and a prior amplitude of 200 EUR or more SafeOpt never leaves the plain MPC (0 unsafe, regret 1,603);
-  with a smaller amplitude it explores and runs 4 to 7 unsafe experiments. A larger length scale in the floor (90 kW)
+  with a smaller amplitude it mostly explores and runs up to 7 unsafe experiments. A larger length scale in the floor (90 kW)
   gives more unsafe experiments than a smaller one (30 kW). Unsafe experiments of pooled SafeOpt against GP-UCB at noise 0, 10, 25 and 50 EUR:
   4.0 against 5.0, 3.3 against 2.5, 2.3 against 1.4 and 1.3 against 1.3. SafeOpt's safe set therefore shows no consistent
   advantage over GP-UCB on this plant; at 50 EUR the space-time and window variants stay at the plain MPC (0 unsafe).
@@ -219,7 +219,7 @@ outages.
 | Captured | 2,790 (35%) | 328 (47%) | 17,980 (37%) |
 
 - **The forecast error at the peak is almost the whole loss; state estimation and the safety margin cost nearly
-  nothing.** Outages cost 1% (A) and 13% (B) of the captured saving; on C they add value, because the fallback rule
+  nothing.** Outages cost 1% (A) and 14% (B) of the captured saving; on C they add value, because the fallback rule
   shaves peaks better than the plan it replaces.
 - **A simple rule beats the optimiser on A and C.** Under an annual capacity price one missed peak sets the year's
   charge. The rule recharges whenever it can; the plan aims for a half-full battery at the end of its horizon and
